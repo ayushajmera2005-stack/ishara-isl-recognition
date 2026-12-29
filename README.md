@@ -62,6 +62,8 @@ python -m http.server 8000 --bind 127.0.0.1
 
 Use 64-bit Python 3.11 or 3.12 from this directory. The compact dataset, weights and browser runtime are included. Dependency installation needs internet access. A CPU suffices.
 
+The dataset is stored in four parts under `data/`. The first Python test, evaluation or training run automatically joins them into `data/signs.npz` and checks the SHA-256 digest. You can also run `python -m isl.archive` to restore it separately. The standalone HTML demo needs no Python setup.
+
 ```bash
 python -m venv .venv
 ```
@@ -126,7 +128,7 @@ To run an optional robustness experiment with a different group of three people 
 | Location | Contents |
 | --- | --- |
 | REPORT.md | Study design, observed performance, failure analysis and limitations |
-| data/signs.npz | Resampled hand coordinates, English labels, signer numbers and manifest row indices |
+| `data/signs.npz.part00` through `part03` | Resampled hand coordinates, English labels, signer numbers and manifest row indices |
 | data/manifest.csv | Upstream paths, file checksums, signer numbers, labels and inclusion status |
 | isl/ | Data packing, features, model, training, evaluation, command-line prediction and export |
 | models/ | Weights, full metrics, replay counts and training curves |

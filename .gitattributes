@@ -1,0 +1,13 @@
+* text=auto
+*.py text eol=lf
+*.js text eol=lf
+*.pt binary
+*.npz binary
+*.task binary
+*.wasm binary
+*.woff2 binary
+Ishara.html linguist-generated=true
+studio/vendor/** linguist-vendored=true
+studio/fonts/** linguist-vendored=true
+data/manifest.csv linguist-generated=true
+*.npz.part* binary

@@ -1,0 +1,14 @@
+{
+  "clips": 1575,
+  "exact": 1455,
+  "noOutput": 44,
+  "multiple": 28,
+  "wrong": 48,
+  "strict": {
+    "exact": 1318,
+    "noOutput": 231,
+    "multiple": 12,
+    "wrong": 14
+  },
+  "weights_sha256": "4b70553b05b7945fa892e3298429901ed4b451e6fe4a9375a5e12fb6fade0d24"
+}

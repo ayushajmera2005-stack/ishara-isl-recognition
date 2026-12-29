@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ishara · Indian Sign Language</title>
+<style><!--STYLE--></style>
+<body>
+<header><div class="wrap nav">
+<div class="logo"><svg width="39" height="39" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#254FEE"/><g stroke="white" stroke-width="3.1" stroke-linecap="round"><path d="M9 21v-3m5 8V12m5 13V8m5 14V10m5 8v-4"/><path d="M16 30c7 4 12-2 15-7" stroke="#80F5DF"/></g></svg>Ishara</div>
+<nav><button data-page="studio" class="active"><i data-i="scan"></i>Studio</button><button data-page="vocabulary"><i data-i="grid"></i>Vocabulary</button><button data-page="evaluation"><i data-i="chart"></i>Evaluation</button></nav>
+<div class="navright"><div class="local"><b></b> On-device</div><button id="help" class="tool" aria-label="How to use Ishara" title="How to use Ishara"><i data-i="help"></i></button></div></div></header>
+<main class="wrap">
+<section id="studio">
+<div class="intro"><div><h1>Live recognition</h1><p>Indian Sign Language <span class="middot">·</span> 50 signs <span class="middot">·</span> English &amp; Hindi</p></div>
+<div class="actions"><button id="upload"><i data-i="upload"></i>Upload video</button><input type="file" id="file" accept="video/*" hidden>
+<button class="primary" id="camera"><i data-i="cam"></i>Start camera</button></div></div>
+<div class="workspace">
+<div class="feed"><div class="viewer" id="viewer">
+<div id="guides" aria-hidden="true"><b></b><b></b><b></b><b></b></div>
+<div id="screen"><video muted playsinline id="video" hidden></video><canvas id="motion" aria-label="Animated hand landmarks"></canvas></div>
+<div class="overlay">
+<div class="chooser"><i data-i="layers"></i><span id="source">Sample</span><i data-i="down"></i><select id="samples" aria-label="Choose sample sign"></select></div>
+<div class="hud"><span id="trackstat"></span><button class="ghost" id="expand" aria-label="Toggle full screen" title="Full screen"><i data-i="expand"></i></button></div>
+</div>
+<div id="quick" hidden><button id="light" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg> Light boost</button></div>
+<div id="caption" hidden></div>
+<div id="message" hidden></div>
+<div class="transport" id="player">
+<button id="toggle" class="ghost" aria-label="Play or pause"></button>
+<input type="range" min="0" max="1000" value="0" id="position" aria-label="Playback position">
+<span id="counter"></span><button class="ghost small" id="speed">1×</button>
+<button class="ghost" id="prev" aria-label="Previous example"><i data-i="prev"></i></button>
+<button class="ghost" id="next" aria-label="Next example"><i data-i="next"></i></button>
+</div>
+<div class="transport" id="live" hidden><span class="signal" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></span><span id="hint"></span><span id="latency"></span><span id="rate"></span><button id="exit" class="ghost" aria-label="Close input"><i data-i="x"></i></button></div>
+</div>
+<div class="feedbar">
+<label class="switch"><input type="checkbox" id="auto" checked><span></span>Auto-transcribe</label>
+<label class="switch"><input type="checkbox" id="voice"><span></span>Speak results</label>
+<button id="settings" title="Camera settings" aria-label="Camera settings" class="tool"><i data-i="settings"></i></button>
+</div></div>
+<article class="card result">
+<div class="row"><h2><i data-i="spark"></i>Recognition</h2><span id="status" class="pill" role="status"></span></div>
+<div class="word" aria-live="polite" aria-atomic="true"><div><h3 id="guess">—</h3><div id="hindi" lang="hi"></div></div><button id="speak" class="round" title="Speak word" aria-label="Speak word"><i data-i="sound"></i></button></div>
+<div class="rankhead">Top matches<small hidden id="precisionFlag">High precision</small><span>Score</span></div>
+<div id="scores"></div>
+<button class="wide" id="add"><i data-i="plus"></i>Add to transcript</button>
+</article>
+</div>
+<div class="card transcript">
+<div class="row"><h2><i data-i="text"></i>Transcript <span id="num">0 words</span></h2><div class="actions">
+<button class="tool" id="undo" title="Undo" aria-label="Undo"><i data-i="undo"></i></button><button class="tool" id="copy" aria-label="Copy transcript" title="Copy"><i data-i="copy"></i></button><button class="tool" id="save" aria-label="Download transcript" title="Download text"><i data-i="download"></i></button><button class="tool" id="clear" aria-label="Clear transcript" title="Clear"><i data-i="trash"></i></button>
+</div></div><div id="words" aria-live="polite"></div></div>
+<div class="note"><i data-i="info"></i><span id="tip">Start the camera to recognize signs automatically. Pause briefly between signs.</span></div>
+</section>
+<section id="vocabulary" hidden>
+<div class="intro"><div><h1>Sign vocabulary</h1><p>Explore 50 signs. Select a card to replay its hand movements.</p></div><input id="search" type="search" placeholder="Search in English or Hindi" aria-label="Search signs"></div>
+<div id="filters" role="group" aria-label="Sign categories"></div><div id="catalog"></div>
+</section>
+<section id="evaluation" hidden>
+<div class="intro"><div><h1>Model evaluation</h1><p>Performance on isolated signs from three people held out of training and validation.</p></div><button id="json"><i data-i="download"></i>Export metrics</button></div>
+<div id="metrics"></div>
+<article class="card replay" hidden id="replay"><h2>Automatic transcription replay</h2><p id="summary"></p><p id="strictReport"></p></article>
+<div class="two"><article class="card"><h2>Training progress</h2><p id="epochs"></p><svg id="curve" viewBox="0 0 470 160" role="img" aria-label="Validation accuracy by epoch"></svg></article>
+<article class="card"><h2>Test protocol</h2><p id="protocol"></p><p id="coverage"></p><p id="signers"></p><p id="repeat"></p></article></div>
+<article class="card"><div class="row"><h2>Results by sign</h2><button id="sort">Lowest recall first</button></div>
+<div class="scroll"><table><thead><tr><th>Sign</th><th>Test clips</th><th>Recall</th><th>Most frequent wrong prediction</th></tr></thead><tbody id="rows"></tbody></table></div></article>
+</section>
+<footer><span>Ishara &nbsp; / &nbsp; ISL recognition</span><button id="about">About the model &amp; data <i data-i="info"></i></button></footer>
+</main>
+<dialog id="preferences"><div class="row"><h2>Camera settings</h2><button class="tool" id="dismiss" aria-label="Close"><i data-i="x"></i></button></div>
+<label class="switch"><input type="checkbox" id="mirror" checked><span></span>Mirror camera preview</label>
+<label class="switch"><input type="checkbox" id="points" checked><span></span>Show hand landmarks</label>
+<label class="switch"><input type="checkbox" id="bright"><span></span>Boost dim lighting</label>
+<label class="switch"><input type="checkbox" id="strict"><span></span>High precision · 98% minimum score</label>
+<label for="language" class="langrow">Spoken language<select id="language"><option value="en-IN">English</option><option value="hi-IN">हिन्दी</option></select></label>
+<p>Mirroring and landmark visibility apply to your preview only. Tracking and recognition continue with landmarks hidden.</p>
+<p>High precision only accepts model scores of 98% or higher. This can skip more signs. Select a suggested word to add it manually. The score is not a guarantee of accuracy. Light boost brightens frames before hand tracking. Speak results reads confirmed words using a browser voice, which may use a network service.</p>
+</dialog>
+<dialog id="details"><div class="row"><h2>About Ishara</h2><button id="close" aria-label="Close"><i data-i="x"></i></button></div>
+<p>This is a 50-class research prototype. It reads hand motion in a single sign and suggests an English label with a Hindi gloss. A sequence of labels does not translate a sentence. Facial expressions, body posture and regional variation can change meaning.</p>
+<p>Click Start camera and allow access. Keep both hands in view. Live guesses change as you sign. Pause for about a second or lower your hands between words. For the clearest separation, move your hands out of view briefly.</p>
+<p>Live results need a score of at least 62% and support from an earlier preview, or 82% on the final pass alone. The question mark flags a suggestion that needs review. Review the transcript before sharing. Undo removes the last word. A high score can still be wrong, especially for unfamiliar movements.</p>
+<p>Choose an example from the viewer or upload a short clip of one sign. Samples show selected high-scoring validation clips at a normalized speed. File and sample results use the whole clip with a default 55% threshold. High precision raises the file threshold to 98%. The evaluation measures isolated clips, not live camera accuracy.</p>
+<p>Video processing stays in this browser. The camera stops when you leave the studio or close the input. The transcript lasts until you reload. Speech uses browser voices, which may use a network service.</p>
+<p>Landmarks and sample animations adapted from <a href="https://huggingface.co/datasets/bsenselab/ISL-Connect-landmarks" target="_blank" rel="noopener">ISL-Connect, Mouli et al.</a> under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Clips are resampled to 32 active frames. Labels reflect dataset prompts. Recognition combines two residual temporal networks with attention and hand-motion features. It scores both the original and reflected sequences and combines their outputs.</p>
+<details><summary>MediaPipe and license</summary><p>Google MediaPipe Tasks Vision and Hand Landmarker. Copyright The MediaPipe Authors. Apache License 2.0.</p><pre><!--NOTICE--></pre></details><details><summary>DM Sans typeface</summary><pre><!--FONTNOTICE--></pre></details></dialog>
+<div id="toast" role="status" hidden></div>
+<script>const bundle=<!--PAYLOAD-->;</script>
+<script><!--NETWORK--></script>
+<script><!--LIVE--></script>
+<script><!--APP--></script>
+</body></html>
