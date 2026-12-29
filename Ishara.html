@@ -65,7 +65,6 @@ video{background:#0c1021}
 .pill.alert{background:#fff4dd;color:#85530a}
 .word{border-bottom:1px solid var(--line);padding:4px 0 22px;min-height:120px}
 h3{font-size:clamp(31px,3.3vw,46px);line-height:1.12;letter-spacing:-1.7px}
-#hindi{color:var(--sub);font-size:19px;margin-top:5px}
 .round{border-radius:50%;width:43px;height:43px;padding:0;border:0;background:#edf2ff;color:var(--violet)}
 .rankhead{font-size:12px;letter-spacing:.9px;font-weight:650;color:var(--sub);display:flex;justify-content:space-between;text-transform:uppercase}
 #scores{flex:1;display:grid;align-content:start;gap:18px;min-height:108px}
@@ -90,7 +89,6 @@ footer button{background:none;font-size:13px;height:30px;border:none;padding:0;f
 .tile{padding:0;display:block;text-align:left;height:auto;white-space:normal}
 .tile canvas{width:100%;display:block;background:radial-gradient(ellipse,#283a5e,#141c37);aspect-ratio:1.7}
 .tile div{padding:14px 16px;font-size:17px}
-.tile span{font-weight:400;color:var(--sub);font-size:15px}
 .tile:hover{transform:translateY(-3px)}
 .two{grid-template-columns:1fr 1fr;margin:20px 0}
 #metrics strong{display:block;font-size:30px}
@@ -148,7 +146,6 @@ nav button.active{background:#edf2ff}
 .pill.pending{color:#2956ba;background:#ecf3ff}
 .result h2 svg{height:21px;width:21px}
 #guess{line-height:1.04;overflow-wrap:anywhere}
-#hindi{font-size:21px}
 #add{color:var(--violet);border:1px solid #ccd8fe;background:#f2f6ff}
 #add:hover:not(:disabled){background:#e6eeff}
 #add.added{color:#00694b;background:#e5faf4;border-color:#b9e9d8;opacity:1}
@@ -228,7 +225,7 @@ nav button{height:37px;padding:0 10px}
 <div class="navright"><div class="local"><b></b> On-device</div><button id="help" class="tool" aria-label="How to use Ishara" title="How to use Ishara"><i data-i="help"></i></button></div></div></header>
 <main class="wrap">
 <section id="studio">
-<div class="intro"><div><h1>Live recognition</h1><p>Indian Sign Language <span class="middot">·</span> 50 signs <span class="middot">·</span> English &amp; Hindi</p></div>
+<div class="intro"><div><h1>Live recognition</h1><p>Indian Sign Language <span class="middot">·</span> 50 signs <span class="middot">·</span> English captions</p></div>
 <div class="actions"><button id="upload"><i data-i="upload"></i>Upload video</button><input type="file" id="file" accept="video/*" hidden>
 <button class="primary" id="camera"><i data-i="cam"></i>Start camera</button></div></div>
 <div class="workspace">
@@ -258,7 +255,7 @@ nav button{height:37px;padding:0 10px}
 </div></div>
 <article class="card result">
 <div class="row"><h2><i data-i="spark"></i>Recognition</h2><span id="status" class="pill" role="status"></span></div>
-<div class="word" aria-live="polite" aria-atomic="true"><div><h3 id="guess">—</h3><div id="hindi" lang="hi"></div></div><button id="speak" class="round" title="Speak word" aria-label="Speak word"><i data-i="sound"></i></button></div>
+<div class="word" aria-live="polite" aria-atomic="true"><div><h3 id="guess">—</h3></div><button id="speak" class="round" title="Speak word" aria-label="Speak word"><i data-i="sound"></i></button></div>
 <div class="rankhead">Top matches<small hidden id="precisionFlag">High precision</small><span>Score</span></div>
 <div id="scores"></div>
 <button class="wide" id="add"><i data-i="plus"></i>Add to transcript</button>
@@ -271,7 +268,7 @@ nav button{height:37px;padding:0 10px}
 <div class="note"><i data-i="info"></i><span id="tip">Start the camera to recognize signs automatically. Pause briefly between signs.</span></div>
 </section>
 <section id="vocabulary" hidden>
-<div class="intro"><div><h1>Sign vocabulary</h1><p>Explore 50 signs. Select a card to replay its hand movements.</p></div><input id="search" type="search" placeholder="Search in English or Hindi" aria-label="Search signs"></div>
+<div class="intro"><div><h1>Sign vocabulary</h1><p>Explore 50 signs. Select a card to replay its hand movements.</p></div><input id="search" type="search" placeholder="Search signs" aria-label="Search signs"></div>
 <div id="filters" role="group" aria-label="Sign categories"></div><div id="catalog"></div>
 </section>
 <section id="evaluation" hidden>
@@ -290,12 +287,12 @@ nav button{height:37px;padding:0 10px}
 <label class="switch"><input type="checkbox" id="points" checked><span></span>Show hand landmarks</label>
 <label class="switch"><input type="checkbox" id="bright"><span></span>Boost dim lighting</label>
 <label class="switch"><input type="checkbox" id="strict"><span></span>High precision · 98% minimum score</label>
-<label for="language" class="langrow">Spoken language<select id="language"><option value="en-IN">English</option><option value="hi-IN">हिन्दी</option></select></label>
+<label for="language" class="langrow">Spoken language<select id="language"><option value="en-IN">English</option><option value="hi-IN">Hindi</option></select></label>
 <p>Mirroring and landmark visibility apply to your preview only. Tracking and recognition continue with landmarks hidden.</p>
 <p>High precision only accepts model scores of 98% or higher. This can skip more signs. Select a suggested word to add it manually. The score is not a guarantee of accuracy. Light boost brightens frames before hand tracking. Speak results reads confirmed words using a browser voice, which may use a network service.</p>
 </dialog>
 <dialog id="details"><div class="row"><h2>About Ishara</h2><button id="close" aria-label="Close"><i data-i="x"></i></button></div>
-<p>This is a 50-class research prototype. It reads hand motion in a single sign and suggests an English label with a Hindi gloss. A sequence of labels does not translate a sentence. Facial expressions, body posture and regional variation can change meaning.</p>
+<p>This is a 50-class research prototype. It reads hand motion in a single sign and suggests an English label. A sequence of labels does not translate a sentence. Facial expressions, body posture and regional variation can change meaning.</p>
 <p>Click Start camera and allow access. Keep both hands in view. Live guesses change as you sign. Pause for about a second or lower your hands between words. For the clearest separation, move your hands out of view briefly.</p>
 <p>Live results need a score of at least 62% and support from an earlier preview, or 82% on the final pass alone. The question mark flags a suggestion that needs review. Review the transcript before sharing. Undo removes the last word. A high score can still be wrong, especially for unfamiliar movements.</p>
 <p>Choose an example from the viewer or upload a short clip of one sign. Samples show selected high-scoring validation clips at a normalized speed. File and sample results use the whole clip with a default 55% threshold. High precision raises the file threshold to 98%. The evaluation measures isolated clips, not live camera accuracy.</p>
@@ -959,7 +956,6 @@ function result(scores,stage='clip',accepted){
   $('status').className='pill '+(tentative||!scores?'pending':current?'':'alert');
   const text=display||(scores?'Try again':mode==='cam'?'Ready':'Analyzing');
   if($('guess').textContent!==text)$('guess').textContent=text;
-  if($('hindi').textContent!==(hi[display]||''))$('hindi').textContent=hi[display]||'';
   $('add').disabled=$('speak').disabled=!current;
   $('add').innerHTML=icon('plus')+'Add to transcript';
   $('add').classList.remove('added');
@@ -972,9 +968,9 @@ function result(scores,stage='clip',accepted){
       row.setAttribute('aria-label','Choose '+top[i][0]);
       row.onclick=()=>{
         const choice=top[i][0];
-        $('guess').textContent=choice;$('hindi').textContent=hi[choice];
+        $('guess').textContent=choice;
         $('guess').classList.toggle('long',choice.length>9);
-        $('caption').textContent=choice+' · '+hi[choice];$('status').textContent='Selected';
+        $('caption').textContent=choice;$('status').textContent='Selected';
         $('add').disabled=false;$('add').classList.remove('added');$('add').dataset.suggestion=choice;
         $('add').innerHTML=icon('plus')+'Use '+choice;
       };
@@ -987,7 +983,7 @@ function result(scores,stage='clip',accepted){
   $('caption').hidden=(!scores||mode==='sample');
   $('caption').classList.toggle('tentative',tentative);
   $('guess').classList.toggle('long',display.length>9);
-  $('caption').textContent=display?(tentative?'≈ ':check&&!current?'? ':'')+display+'  ·  '+hi[display]:'Try again';
+  $('caption').textContent=display?(tentative?'≈ ':check&&!current?'? ':'')+display:'Try again';
 }
 function appendWord(word){
   words.push(word);transcript();
@@ -1358,9 +1354,9 @@ function catalog(){
   const q=$('search').value.trim().toLowerCase();
   $('catalog').replaceChildren();
   names.forEach((n,i)=>{
-    if(!categories[category].includes(n)||!(n+' '+hi[n]).toLowerCase().includes(q))return;
+    if(!categories[category].includes(n)||!n.toLowerCase().includes(q))return;
     const btn=document.createElement('button');btn.className='card tile';
-    btn.innerHTML='<canvas></canvas><div>'+n+' <span> · '+hi[n]+'</span></div>';
+    btn.innerHTML='<canvas></canvas><div>'+n+'</div>';
     $('catalog').append(btn);
     const f=toFrames(bundle.samples[i].data)[16];
     draw(btn.firstChild,f,limits([f]),true);

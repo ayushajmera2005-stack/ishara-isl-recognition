@@ -1,6 +1,6 @@
 # Ishara · Indian Sign Language Recognition
 
-Ishara recognizes 50 isolated Indian Sign Language signs from a webcam or a short video. It shows live predictions in English and Hindi and can speak confirmed words. Video processing runs locally in the browser.
+Ishara recognizes 50 isolated Indian Sign Language signs from a webcam or a short video. It shows English captions and can read confirmed words aloud. Video processing runs locally in the browser.
 
 **[Offline demo](Ishara.html)**  ·  [Evaluation report](REPORT.md)  ·  [Dataset and credits](SOURCES.md)
 
@@ -24,8 +24,8 @@ High precision skipped 231 of 1,575 attempts. These tests used recorded landmark
 
 1. Click **Start camera** once and grant permission. Frame your head, torso and hands in landscape view. Wait for **Ready**, then raise your hands and sign. The live caption and three ranked predictions update while you move. An estimate can change as the model sees more of a sign.
 2. Pause for about a second or move your hands out of view briefly between signs. The app finalizes its prediction and immediately prepares for the next one. Auto-transcribe adds accepted signs once. Turn it off if you prefer to add them manually. Use Undo to correct the last word.
-3. Enable **Speak results** to hear each confirmed word. Open the sliders icon to select English or Hindi, mirror the camera or hide the hand overlay. Speech requires a compatible browser voice. Install a Hindi voice if it is missing.
-4. Choose **Vocabulary** to browse examples, filter **New signs**, or search in English or Hindi. Each example replays 32 frames of hand movement. To classify a local clip, choose **Upload video** and select an MP4 or WebM file of one sign, up to 20 seconds. Sample playback and file uploads use manual transcript entry.
+3. Enable **Speak results** to hear each confirmed word. Captions and transcripts stay in English. The settings menu lets you choose English or Hindi for speech, mirror the camera or hide the hand overlay. Speech requires a compatible browser voice. Install a Hindi voice if it is missing.
+4. Choose **Vocabulary** to browse examples, filter **New signs**, or search by English name. Each example replays 32 frames of hand movement. To classify a local clip, choose **Upload video** and select an MP4 or WebM file of one sign, up to 20 seconds. Sample playback and file uploads use manual transcript entry.
 5. Open **Evaluation** for isolated clip scores, per-sign recall, training history and downloadable metrics. The confusion matrix rows are true labels and columns are predictions in the order of the labels array.
 
 ### Faster recognition and tracking recovery
@@ -56,7 +56,7 @@ python -m http.server 8000 --bind 127.0.0.1
 
 **Privacy.** The studio processes frames in memory. Video stays on the device. The in-memory transcript clears when you reload unless you download a copy. Browser speech synthesis may send the selected word to a voice provider. Close the camera or leave Studio to stop capture.
 
-**Scope.** The classifier assumes one known sign per clip. Unknown movements can receive a high score. The animations are deliberately high-scoring validation examples for demonstrating the interface. They are not a performance sample or an instructional dictionary. The Hindi words are approximate glosses. Adding predictions to a list does not capture ISL grammar. Do not rely on the prototype for interpretation or high-stakes communication.
+**Scope.** The classifier assumes one known sign per clip. Unknown movements can receive a high score. The animations are deliberately high-scoring validation examples for demonstrating the interface. They are not a performance sample or an instructional dictionary. Adding predictions to a list does not capture ISL grammar. Do not rely on the prototype for interpretation or high-stakes communication.
 
 ## Reproduce the experiment
 
@@ -136,7 +136,7 @@ To run an optional robustness experiment with a different group of three people 
 | tests/ | Python data and model tests, JS parity and live state tests and the optional stream replay harness |
 | SOURCES.md | Data provenance, original publication, licenses and changes |
 
-To add classes, collect consented clips from multiple signers and have fluent ISL users validate the signs. Keep whole signers separate between splits. Extend the manifest and gloss table and adjust the fixed vocabulary counts. Refit the model and evaluate every class before rebuilding the demo.
+To add classes, collect consented clips from multiple signers and have fluent ISL users validate the signs. Keep whole signers separate between splits. Extend the manifest and speech dictionary and adjust the fixed vocabulary counts. Refit the model and evaluate every class before rebuilding the demo.
 
 ### Browser performance
 

@@ -62,7 +62,6 @@ video{background:#0c1021}
 .pill.alert{background:#fff4dd;color:#85530a}
 .word{border-bottom:1px solid var(--line);padding:4px 0 22px;min-height:120px}
 h3{font-size:clamp(31px,3.3vw,46px);line-height:1.12;letter-spacing:-1.7px}
-#hindi{color:var(--sub);font-size:19px;margin-top:5px}
 .round{border-radius:50%;width:43px;height:43px;padding:0;border:0;background:#edf2ff;color:var(--violet)}
 .rankhead{font-size:12px;letter-spacing:.9px;font-weight:650;color:var(--sub);display:flex;justify-content:space-between;text-transform:uppercase}
 #scores{flex:1;display:grid;align-content:start;gap:18px;min-height:108px}
@@ -87,7 +86,6 @@ footer button{background:none;font-size:13px;height:30px;border:none;padding:0;f
 .tile{padding:0;display:block;text-align:left;height:auto;white-space:normal}
 .tile canvas{width:100%;display:block;background:radial-gradient(ellipse,#283a5e,#141c37);aspect-ratio:1.7}
 .tile div{padding:14px 16px;font-size:17px}
-.tile span{font-weight:400;color:var(--sub);font-size:15px}
 .tile:hover{transform:translateY(-3px)}
 .two{grid-template-columns:1fr 1fr;margin:20px 0}
 #metrics strong{display:block;font-size:30px}
@@ -145,7 +143,6 @@ nav button.active{background:#edf2ff}
 .pill.pending{color:#2956ba;background:#ecf3ff}
 .result h2 svg{height:21px;width:21px}
 #guess{line-height:1.04;overflow-wrap:anywhere}
-#hindi{font-size:21px}
 #add{color:var(--violet);border:1px solid #ccd8fe;background:#f2f6ff}
 #add:hover:not(:disabled){background:#e6eeff}
 #add.added{color:#00694b;background:#e5faf4;border-color:#b9e9d8;opacity:1}

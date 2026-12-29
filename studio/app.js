@@ -45,7 +45,6 @@ function result(scores,stage='clip',accepted){
   $('status').className='pill '+(tentative||!scores?'pending':current?'':'alert');
   const text=display||(scores?'Try again':mode==='cam'?'Ready':'Analyzing');
   if($('guess').textContent!==text)$('guess').textContent=text;
-  if($('hindi').textContent!==(hi[display]||''))$('hindi').textContent=hi[display]||'';
   $('add').disabled=$('speak').disabled=!current;
   $('add').innerHTML=icon('plus')+'Add to transcript';
   $('add').classList.remove('added');
@@ -58,9 +57,9 @@ function result(scores,stage='clip',accepted){
       row.setAttribute('aria-label','Choose '+top[i][0]);
       row.onclick=()=>{
         const choice=top[i][0];
-        $('guess').textContent=choice;$('hindi').textContent=hi[choice];
+        $('guess').textContent=choice;
         $('guess').classList.toggle('long',choice.length>9);
-        $('caption').textContent=choice+' · '+hi[choice];$('status').textContent='Selected';
+        $('caption').textContent=choice;$('status').textContent='Selected';
         $('add').disabled=false;$('add').classList.remove('added');$('add').dataset.suggestion=choice;
         $('add').innerHTML=icon('plus')+'Use '+choice;
       };
@@ -73,7 +72,7 @@ function result(scores,stage='clip',accepted){
   $('caption').hidden=(!scores||mode==='sample');
   $('caption').classList.toggle('tentative',tentative);
   $('guess').classList.toggle('long',display.length>9);
-  $('caption').textContent=display?(tentative?'≈ ':check&&!current?'? ':'')+display+'  ·  '+hi[display]:'Try again';
+  $('caption').textContent=display?(tentative?'≈ ':check&&!current?'? ':'')+display:'Try again';
 }
 function appendWord(word){
   words.push(word);transcript();
@@ -444,9 +443,9 @@ function catalog(){
   const q=$('search').value.trim().toLowerCase();
   $('catalog').replaceChildren();
   names.forEach((n,i)=>{
-    if(!categories[category].includes(n)||!(n+' '+hi[n]).toLowerCase().includes(q))return;
+    if(!categories[category].includes(n)||!n.toLowerCase().includes(q))return;
     const btn=document.createElement('button');btn.className='card tile';
-    btn.innerHTML='<canvas></canvas><div>'+n+' <span> · '+hi[n]+'</span></div>';
+    btn.innerHTML='<canvas></canvas><div>'+n+'</div>';
     $('catalog').append(btn);
     const f=toFrames(bundle.samples[i].data)[16];
     draw(btn.firstChild,f,limits([f]),true);
